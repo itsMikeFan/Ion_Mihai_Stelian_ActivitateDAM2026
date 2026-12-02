@@ -3,11 +3,21 @@ package com.example.smoothie;
 import android.os.Parcel;
 import android.os.Parcelable;
 
-// Contains the letters I, M, S (Smoothie).
+import androidx.room.ColumnInfo;
+import androidx.room.Entity;
+import androidx.room.PrimaryKey;
+import androidx.room.Query;
+
+@Entity(tableName = "Smoothie")
 public class Smoothie implements Parcelable {
+    @PrimaryKey(autoGenerate = true)
+    private int id;
+    @ColumnInfo(name="nume")
     private final String nume;
     private final String fruct;
+    @ColumnInfo(name = "marime")
     private final String marime;
+
     private final boolean cuGheata;
     private final boolean vegan;
     private final float rating;
@@ -72,5 +82,13 @@ public class Smoothie implements Parcelable {
                 + "\nCu gheata: " + (cuGheata ? "da" : "nu")
                 + "\nVegan: " + (vegan ? "da" : "nu")
                 + "\nRating: " + rating;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
     }
 }

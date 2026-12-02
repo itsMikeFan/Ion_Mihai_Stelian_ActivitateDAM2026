@@ -18,7 +18,7 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
-// Plain, hand-made version of the add screen. The AI-designed one is AdaugaSmoothieAIActivity.
+
 public class AdaugaSmoothieActivity extends AppCompatActivity {
 
     @Override

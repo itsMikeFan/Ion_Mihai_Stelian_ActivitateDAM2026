@@ -10,6 +10,7 @@
           <set>
             <option value="$PROJECT_DIR$" />
             <option value="$PROJECT_DIR$/app" />
+            <option value="$PROJECT_DIR$/app/seminar10" />
             <option value="$PROJECT_DIR$/app/seminar4" />
             <option value="$PROJECT_DIR$/app/seminar8" />
             <option value="$PROJECT_DIR$/app/seminar9" />

@@ -20,6 +20,11 @@
         android:layout_height="wrap_content"
         android:text="@string/adauga_ai" />
 
+    <Button
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:onClick="afisareSmoothies"
+        android:text="@string/afisare_smoothies"/>
     <TextView
         android:id="@+id/tvRezultat"
         android:layout_width="match_parent"

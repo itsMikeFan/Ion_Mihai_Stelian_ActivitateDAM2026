@@ -12,6 +12,7 @@
     <string name="rating">Rating</string>
     <string name="salveaza">Salvează</string>
     <string name="eroare_nume">Introdu un nume</string>
+    <string name="afisare_smoothies">Afisare smoothies</string>
     <string-array name="fructe">
         <item>Căpșuni</item>
         <item>Banană</item>

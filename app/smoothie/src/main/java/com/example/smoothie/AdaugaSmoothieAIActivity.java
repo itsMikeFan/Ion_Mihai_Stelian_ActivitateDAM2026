@@ -2,6 +2,7 @@ package com.example.smoothie;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.CheckBox;
@@ -10,6 +11,7 @@ import android.widget.RadioGroup;
 import android.widget.RatingBar;
 import android.widget.Spinner;
 import android.widget.Switch;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -17,8 +19,11 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
-// Same logic as AdaugaSmoothieActivity; only the layout (activity_adauga_smoothie_ai) was designed with AI.
+import java.util.List;
+
+
 public class AdaugaSmoothieAIActivity extends AppCompatActivity {
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -52,8 +57,17 @@ public class AdaugaSmoothieAIActivity extends AppCompatActivity {
                     : rgMarime.getCheckedRadioButtonId() == R.id.rbL ? "L" : "M";
             Smoothie s = new Smoothie(nume, spFruct.getSelectedItem().toString(), marime,
                     cbGheata.isChecked(), swVegan.isChecked(), rbRating.getRating());
+
+            insertMethod(s);
+
             setResult(RESULT_OK, new Intent().putExtra(MainActivity.EXTRA_SMOOTHIE, s));
             finish();
         });
     }
+
+
+    public void insertMethod(Smoothie s) {
+        MainActivity.database.getSmoothieDAO().insertSmoothie(s);
+    }
+
 }

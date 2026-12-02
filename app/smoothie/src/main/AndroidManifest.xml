@@ -17,8 +17,16 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-        <activity android:name=".AdaugaSmoothieActivity" android:exported="false" />
-        <activity android:name=".AdaugaSmoothieAIActivity" android:exported="false" />
+        <activity
+            android:name=".AdaugaSmoothieActivity"
+            android:exported="false" />
+        <activity
+            android:name=".AdaugaSmoothieAIActivity"
+            android:exported="false" />
+        <activity
+            android:name=".AfisareSmoothie"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>
