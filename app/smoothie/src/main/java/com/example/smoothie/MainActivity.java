@@ -1,6 +1,7 @@
 package com.example.smoothie;
 
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -66,6 +67,19 @@ public class MainActivity extends AppCompatActivity {
     public void afisareSmoothies(View view){
         Intent it = new Intent(this, AfisareSmoothie.class);
         startActivity(it);
+    }
+    public void afisarePreferences(View view){
+        Intent it = new Intent(this, AfisarePreferences.class);
+        startActivity(it);
+    }
+    public void afisareSettings(View view){
+        Intent it = new Intent(this, ActivitateSettings.class);
+        startActivity(it);
+    }
+    public void loadSettings(){
+        SharedPreferences sp;
+        sp = getSharedPreferences("SETTINGS", MODE_PRIVATE);
+
     }
 
 }

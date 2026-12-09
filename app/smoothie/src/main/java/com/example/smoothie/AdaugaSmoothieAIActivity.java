@@ -19,6 +19,9 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
+import java.io.IOException;
 import java.util.List;
 
 
@@ -58,13 +61,47 @@ public class AdaugaSmoothieAIActivity extends AppCompatActivity {
             Smoothie s = new Smoothie(nume, spFruct.getSelectedItem().toString(), marime,
                     cbGheata.isChecked(), swVegan.isChecked(), rbRating.getRating());
 
+            salveazaInFisier(s);
             insertMethod(s);
+
 
             setResult(RESULT_OK, new Intent().putExtra(MainActivity.EXTRA_SMOOTHIE, s));
             finish();
         });
+
+
     }
 
+    public void salveazaInFisier(Smoothie s) {
+        try {
+            FileOutputStream fos;
+            fos = openFileOutput("fisier", MODE_PRIVATE);
+            String nume = s.getNume() + ',';
+            fos.write(nume.getBytes());
+
+            String fruct = s.getFruct() + ',';
+            fos.write(fruct.getBytes());
+
+            String marime = s.getMarime() + ',';
+            fos.write(marime.getBytes());
+
+            String cugheata = String.valueOf(s.isCuGheata()) + ',';
+            fos.write(cugheata.getBytes());
+
+            String vegan = String.valueOf(s.isVegan()) + ',';
+            fos.write(vegan.getBytes());
+
+            String rating = String.valueOf(s.getRating());
+            fos.write(rating.getBytes());
+            fos.write("\n".getBytes());
+
+            fos.close();
+        } catch (FileNotFoundException e) {
+            e.printStackTrace();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
 
     public void insertMethod(Smoothie s) {
         MainActivity.database.getSmoothieDAO().insertSmoothie(s);

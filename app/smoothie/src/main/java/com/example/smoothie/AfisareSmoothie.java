@@ -1,5 +1,6 @@
 package com.example.smoothie;
 
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.ArrayAdapter;
@@ -37,9 +38,35 @@ public class AfisareSmoothie extends AppCompatActivity {
             adapter.notifyDataSetChanged();
         });
 
+        lv.setOnItemLongClickListener((parent, view, id, position) -> {
+            Smoothie smoothie = MainActivity.smoothies.get(id);
+            salveazaSharePreferences(smoothie);
+            Toast.makeText(this, "Smoothie salvat", Toast.LENGTH_SHORT).show();
+            return true;
+        });
+
     }
     public void selectMethod() {
         List<Smoothie> smoothies=MainActivity.database.getSmoothieDAO().getAllSmoothies();
         MainActivity.smoothies = smoothies;
+
     }
+    public void salveazaSharePreferences(Smoothie s) {
+        SharedPreferences sp;
+        sp = getSharedPreferences("sharedPref", MODE_PRIVATE);
+        SharedPreferences.Editor editor = sp.edit();
+
+        String smoothie_list = sp.getString("smoothies", "") + s.getNume() + ",";
+        editor.putString("smoothies", smoothie_list);
+        editor.putString("nume_"+s.getNume(), s.getNume());
+        editor.putString("fruct_"+s.getNume(), s.getFruct());
+        editor.putString("marime_"+s.getNume(), s.getMarime());
+
+        editor.putBoolean("gheata_"+s.getNume(), s.isCuGheata());
+        editor.putBoolean("vegan_"+s.getNume(), s.isVegan());
+        editor.putFloat("rating_"+s.getNume(), s.getRating());
+
+        editor.commit();
+    }
+
 }

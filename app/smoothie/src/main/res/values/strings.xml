@@ -13,6 +13,8 @@
     <string name="salveaza">Salvează</string>
     <string name="eroare_nume">Introdu un nume</string>
     <string name="afisare_smoothies">Afisare smoothies</string>
+    <string name="afisare_preferences">Afisare preferences</string>
+    <string name="settings">Settings</string>
     <string-array name="fructe">
         <item>Căpșuni</item>
         <item>Banană</item>
